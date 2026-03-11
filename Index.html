@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZooShop - Интернет-магазин для животных</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #764ba2;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #667eea;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .category-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-info .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .product-info .description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #764ba2;
+        }
+
+        /* Cart Section */
+        .cart {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+        }
+
+        .cart-item-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* Order Form */
+        .order-form {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Contacts */
+        .contacts {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-card i {
+            font-size: 40px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Reviews */
+        .reviews {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .review-info h4 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .review-info .date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .review-rating {
+            color: #ffc107;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .review-text {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #667eea;
+        }
+
+        .copyright {
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Zoo<span>Shop</span></a>
+                <ul class="nav-links">
+                    <li><a href="#categories">Каталог</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#cart">Корзина</a></li>
+                    <li><a href="#order">Заказ</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                </ul>
+                <div class="cart-icon" onclick="showCart()">
+                    <i>🛒</i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Всё для ваших питомцев</h1>
+            <p>Качественные товары для собак, кошек и других животных</p>
+            <a href="#categories" class="btn">Смотреть каталог</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Категории товаров</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="showCategory('корма')">
+                    <div class="category-img" style="background-image: url('img/korm.png')"></div>
+                    <div class="category-info">
+                        <h3>Корма</h3>
+                        <p>Сухие и влажные корма для всех видов животных</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('одежда')">
+                    <div class="category-img" style="background-image: url('img/jacketpet.png')"></div>
+                    <div class="category-info">
+                        <h3>Одежда</h3>
+                        <p>Стильная и удобная одежда для питомцев</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('домики')">
+                    <div class="category-img" style="background-image: url('img/home.png')"></div>
+                    <div class="category-info">
+                        <h3>Домики</h3>
+                        <p>Уютные домики и лежаки для животных</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('аксессуары')">
+                    <div class="category-img" style="background-image: url('img/aksesuar.png')"></div>
+                    <div class="category-info">
+                        <h3>Аксессуары</h3>
+                        <p>Ошейники, поводки, миски и многое другое</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('лотки')">
+                    <div class="category-img" style="background-image: url('img/lotki.png')"></div>
+                    <div class="category-info">
+                        <h3>Лотки</h3>
+                        <p>Лотки и туалеты для кошек</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('клетки')">
+                    <div class="category-img" style="background-image: url('img/klletki.png')"></div>
+                    <div class="category-info">
+                        <h3>Клетки</h3>
+                        <p>Клетки и вольеры для различных животных</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('игрушки')">
+                    <div class="category-img" style="background-image: url('img/play.png')"></div>
+                    <div class="category-info">
+                        <h3>Игрушки</h3>
+                        <p>Игрушки для активного времяпровождения</p>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('наполнители')">
+                    <div class="category-img" style="background-image: url('img/napolnitel.png')"></div>
+                    <div class="category-info">
+                        <h3>Наполнители</h3>
+                        <p>Различные виды наполнителей для лотков</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Популярные товары</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart" id="cart" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Ваша корзина</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-total">
+                Итого: <span id="totalPrice">0</span> руб.
+            </div>
+            <button class="btn" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="order-form" id="order" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Оформление заказа</h2>
+            <div class="form-container">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">ФИО *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Адрес доставки *</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="delivery">Способ доставки *</label>
+                        <select id="delivery" required>
+                            <option value="">Выберите способ доставки</option>
+                            <option value="courier">Курьером</option>
+                            <option value="pickup">Самовывоз</option>
+                            <option value="post">Почтой России</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment">Способ оплаты *</label>
+                        <select id="payment" required>
+                            <option value="">Выберите способ оплаты</option>
+                            <option value="card">Картой онлайн</option>
+                            <option value="cash">Наличными</option>
+                            <option value="transfer">Банковский перевод</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comment">Комментарий к заказу</label>
+                        <textarea id="comment"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Оформить заказ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контактная информация</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div>📞</div>
+                    <h3>Телефон</h3>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>+7 (999) 888-77-66</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div>📧</div>
+                    <h3>Email</h3>
+                    <p>info@zooshop.ru</p>
+                    <p>support@zooshop.ru</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div>📍</div>
+                    <h3>Адрес</h3>
+                    <p>г. Москва, ул. Пушкинская, д. 10</p>
+                    <p>Пн-Вс: 9:00 - 21:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">А</div>
+                        <div class="review-info">
+                            <h4>Анна Петрова</h4>
+                            <div class="date">15 января 2026</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Отличный магазин! Заказывала корм для кошки, доставили на следующий день. Качество товаров на высоте, цены адекватные. Рекомендую!</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">М</div>
+                        <div class="review-info">
+                            <h4>Михаил Сидоров</h4>
+                            <div class="date">3 февраля 2026</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Покупал клетку для попугая. Очень доволен выбором - качественная сборка, удобная доставка. Менеджер помог подобрать оптимальный размер. Спасибо!</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">Е</div>
+                        <div class="review-info">
+                            <h4>Елена Козлова</h4>
+                            <div class="date">28 января 2026</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Заказывала одежду для собаки. Всё подошло идеально по размеру. Материал качественный, собаке очень нравится. Быстрая доставка и приятные цены. Буду заказывать ещё!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#categories">Каталог</a>
+                    <a href="#products">Товары</a>
+                    <a href="#cart">Корзина</a>
+                    <a href="#order">Заказ</a>
+                    <a href="#contacts">Контакты</a>
+                    <a href="#reviews">Отзывы</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 ZooShop. Все права защищены.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product database
+        const products = {
+            'корма': [
+                {id: 1, name: 'Royal Canin Adult', price: 2500, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Премиум корм для взрослых собак'},
+                {id: 2, name: 'Hills Science Diet', price: 1800, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Сбалансированный корм для кошек'},
+                {id: 3, name: 'Purina Pro Plan', price: 2200, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Профессиональный корм для активных собак'}
+            ],
+            'одежда': [
+                {id: 4, name: 'Комбинезон зимний', price: 1500, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Теплый комбинезон для собак'},
+                {id: 5, name: 'Свитер для кошек', price: 800, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Уютный свитер для кошек'},
+                {id: 6, name: 'Обувь для собак', price: 1200, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Защитная обувь для прогулок'}
+            ],
+            'домики': [
+                {id: 7, name: 'Домик-будка', price: 3500, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Уютный домик для собаки'},
+                {id: 8, name: 'Когтеточка-домик', price: 2800, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Домик с когтеточкой для кошек'},
+                {id: 9, name: 'Переноска-домик', price: 2200, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Универсальная переноска'}
+            ],
+            'аксессуары': [
+                {id: 10, name: 'Ошейник кожаный', price: 900, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Качественный кожаный ошейник'},
+                {id: 11, name: 'Поводок-рулетка', price: 1100, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Удобный поводок-рулетка 5м'},
+                {id: 12, name: 'Автоматическая миска', price: 1600, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Миска с автоматической подачей воды'}
+            ],
+            'лотки': [
+                {id: 13, name: 'Лоток закрытый', price: 1800, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Закрытый лоток с дверцей'},
+                {id: 14, name: 'Лоток открытый', price: 900, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Классический открытый лоток'},
+                {id: 15, name: 'Лоток с сеткой', price: 1200, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Лоток с сеткой для наполнителя'}
+            ],
+            'клетки': [
+                {id: 16, name: 'Клетка для птиц', price: 2500, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Просторная клетка для попугаев'},
+                {id: 17, name: 'Клетка для грызунов', price: 1800, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Клетка для хомяков и морских свинок'},
+                {id: 18, name: 'Вольер для собак', price: 8000, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Большой вольер для крупных собак'}
+            ],
+            'игрушки': [
+                {id: 19, name: 'Мячик для собак', price: 300, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Прочный мячик для активных игр'},
+                {id: 20, name: 'Когтеточка-игрушка', price: 700, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Игрушка-когтеточка для кошек'},
+                {id: 21, name: 'Интерактивная игрушка', price: 1200, img: 'https://images.unsplash.com/photo-1583336663350-61c9701594ae?w=400', desc: 'Игрушка с лакомством внутри'}
+            ],
+            'наполнители': [
+                {id: 22, name: 'Древесный наполнитель', price: 450, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Экологичный древесный наполнитель'},
+                {id: 23, name: 'Силикагелевый наполнитель', price: 800, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Влагопоглощающий силикагель'},
+                {id: 24, name: 'Минеральный наполнитель', price: 350, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Классический минеральный наполнитель'}
+            ]
+        };
+
+        // Shopping cart
+        let cart = [];
+
+        // Display products
+        function showCategory(category) {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+            
+            if (products[category]) {
+                products[category].forEach(product => {
+                    productsGrid.innerHTML += `
+                        <div class="product-card">
+                            <div class="product-img" style="background-image: url('${product.img}')"></div>
+                            <div class="product-info">
+                                <h3>${product.name}</h3>
+                                <p class="description">${product.desc}</p>
+                                <p class="price">${product.price} руб.</p>
+                                <button class="add-to-cart" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.img}')">Добавить в корзину</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // Add to cart
+        function addToCart(id, name, price, img) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({id, name, price, img, quantity: 1});
+            }
+            
+            updateCartCount();
+            alert(`${name} добавлен в корзину!`);
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalCount;
+        }
+
+        // Show cart
+        function showCart() {
+            if (cart.length === 0) {
+                alert('Ваша корзина пуста!');
+                return;
+            }
+            
+            document.getElementById('cart').style.display = 'block';
+            document.getElementById('order').style.display = 'none';
+            
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-img" style="background-image: url('${item.img}')"></div>
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p class="cart-item-price">${item.price} руб. × ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="cart-controls">
+                            <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">Удалить</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('totalPrice').textContent = total;
+        }
+
+        // Change quantity
+        function changeQuantity(id, delta) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartCount();
+                    showCart();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCount();
+            showCart();
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            
+            document.getElementById('cart').style.display = 'none';
+            document.getElementById('order').style.display = 'block';
+            
+            // Scroll to order form
+            document.getElementById('order').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            
+            alert(`Спасибо за заказ, ${name}!\n\nВаш заказ принят. Наш менеджер свяжется с вами по телефону ${phone} для подтверждения заказа.\n\nНа вашу почту ${email} будет отправлено подтверждение заказа.`);
+            
+            // Clear cart and form
+            cart = [];
+            updateCartCount();
+            document.getElementById('orderForm').reset();
+            
+            // Hide order form and show cart
+            document.getElementById('order').style.display = 'none';
+            document.getElementById('cart').style.display = 'none';
+        });
+
+        // Initialize with корма category
+        showCategory('корма');
+        updateCartCount();
+    </script>
+</body>
+</html>
